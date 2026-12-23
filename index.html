@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcie A. Angeles · Digital Invitation</title>
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <!-- Google Fonts: elegant serif & clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== ENVELOPE LANDING SECTION ===== -->
+  <section id="envelopeSection" class="envelope-section d-flex align-items-center justify-content-center min-vh-100">
+    <div class="container text-center position-relative">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+
+          <!-- Top invitation text -->
+          <p class="envelope-top-text mb-3 animate-fade-up">YOU ARE INVITED!</p>
+
+          <!-- Envelope container (clickable) -->
+          <div id="envelopeContainer" class="envelope-container mx-auto my-4" role="button" tabindex="0" aria-label="Open invitation">
+            <div class="floral-decoration floral-left"></div>
+            <div class="floral-decoration floral-right"></div>
+
+            <div class="envelope">
+              <div class="envelope-flap-top"></div>
+              <div class="envelope-card" id="envelopeCard">
+                <span class="card-monogram">A &amp; A</span>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-seal">
+                  <i class="bi bi-heart-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom prompt -->
+          <p class="envelope-bottom-text mt-3 mb-2">A special invitation awaits you.</p>
+
+          <!-- Open button (accessible fallback) -->
+          <button id="openInvitationBtn" class="btn btn-outline-romantic btn-lg px-5 py-2 mt-2">
+            <i class="bi bi-envelope-open me-2"></i> OPEN INVITATION
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN INVITATION SECTION (hidden initially) ===== -->
+  <main id="mainInvitation" class="main-invitation d-none">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-9">
+
+          <!-- Invitation card -->
+          <div class="invitation-card p-4 p-md-5 text-center position-relative">
+            <!-- Arcie's invitation hero -->
+            <div class="invitation-hero mb-4">
+              <img src="./other/arcie.jpg" alt="Arcie A. Angeles" loading="eager">
+
+            </div>
+
+            <!-- Floral corner decorations -->
+            <div class="floral-corner top-left"></div>
+            <div class="floral-corner top-right"></div>
+            <div class="floral-corner bottom-left"></div>
+            <div class="floral-corner bottom-right"></div>
+
+
+            <!-- Details grid -->
+            <div class="row g-4 my-4 justify-content-center">
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="detail-item">
+                  <i class="bi bi-building detail-icon"></i>
+                  <h5 class="detail-label">Church</h5>
+                  <p class="detail-value">Holy Rosary Parish Church Poblacion Sur, Licab, N.E.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="detail-item">
+                  <i class="bi bi-clock detail-icon"></i>
+                  <h5 class="detail-label">Time</h5>
+                  <p class="detail-value">10:00 A.M.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="detail-item">
+                  <i class="bi bi-geo-alt detail-icon"></i>
+                  <h5 class="detail-label">Venue</h5>
+                  <p class="detail-value">STA. MARIA PUROK 1</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown-section my-5">
+              <h4 class="countdown-title mb-3">Countdown to the Celebration</h4>
+              <div id="countdown" class="countdown d-flex justify-content-center flex-wrap gap-3">
+                <div class="countdown-item"><span id="days">00</span><small>Days</small></div>
+                <div class="countdown-item"><span id="hours">00</span><small>Hours</small></div>
+                <div class="countdown-item"><span id="minutes">00</span><small>Minutes</small></div>
+                <div class="countdown-item"><span id="seconds">00</span><small>Seconds</small></div>
+              </div>
+            </div>
+
+            <!-- ===== IMAGE SLIDESHOW ===== -->
+            <div class="slideshow-section my-5">
+              <h4 class="slideshow-title mb-4">A Glimpse of the Celebration</h4>
+
+              <div id="invitationSlideshow" class="slideshow" aria-roledescription="carousel" aria-label="Invitation images">
+                <!-- Slides -->
+                <div class="slideshow-track" id="slideshowTrack">
+                  <div class="slideshow-slide">
+                    <img src="./other/listofninong.png" alt="List of Ninong" loading="lazy">
+                  </div>
+                </div>
+
+                <!-- Dots -->
+                <div class="slideshow-dots" id="slideshowDots" role="tablist" aria-label="Choose slide"></div>
+              </div>
+            </div>
+
+            <!-- Dress Code Section -->
+            <div class="dresscode-section my-5 text-center">
+              <h4 class="dresscode-title mb-4">Dress Code</h4>
+              <div class="row g-4 justify-content-center mx-auto">
+                <!-- Arcie – Pink -->
+                <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+                  <div class="dresscard dresscard-pink p-4 h-100 text-center">
+                    <i class="bi bi-person-heart dress-icon"></i>
+                    <h5 class="dress-name">Arcie</h5>
+                    <p class="dress-color">Pink</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event Location & Google Maps -->
+            <div class="location-section my-5">
+              <h4 class="location-title mb-3">Church Location</h4>
+              <p class="mb-3">Holy Rosary Parish Church Poblacion Sur, Licab, N.E.</p>
+              <a id="mapsButton" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-romantic btn-lg px-5">
+                <i class="bi bi-map me-2"></i> Open in Google Maps
+              </a>
+            </div>
+
+            <!-- Share Invitation -->
+            <div class="share-section my-5">
+              <button id="shareButton" class="btn btn-romantic-outline btn-lg px-5">
+                <i class="bi bi-share me-2"></i> Share Invitation
+              </button>
+              <div id="copyMessage" class="copy-message mt-3 d-none">Link copied to clipboard!</div>
+            </div>
+
+            <!-- Music control (floating) -->
+            <div class="music-control">
+              <button id="musicToggle" class="btn btn-music rounded-circle" aria-label="Play background music">
+                <i class="bi bi-music-note-beamed"></i>
+              </button>
+              <audio id="bgMusic" loop preload="none">
+                <source src="assets/music/background.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+
+            <!-- Small footer note -->
+            <p class="footer-note mt-5 mb-0">We look forward to celebrating with you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS (optional, but included for completeness) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
